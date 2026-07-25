@@ -14,7 +14,7 @@ import { glsl } from 'three/tsl';
 const gui = new GUI();
 const gltfLoader = new GLTFLoader();
 const dracoLoader = new DRACOLoader();
-dracoLoader.setDecoderPath('../static/draco/')
+dracoLoader.setDecoderPath('/static/draco/')
 gltfLoader.setDRACOLoader(dracoLoader)
 
 
@@ -91,7 +91,7 @@ renderer.setSize(sizes.width, sizes.height);
 
 
 //model
-const gltf = await gltfLoader.loadAsync('../static/model.glb')
+const gltf = await gltfLoader.loadAsync('/static/model.glb')
 //base geometry
 const baseGeometry = {}
 baseGeometry.instance = gltf.scene.children[0].geometry;
@@ -133,7 +133,7 @@ gpgpu.debug = new THREE.Mesh(
     map: gpgpu.computation.getCurrentRenderTarget(gpgpu.particlesVariable).texture
   })
 )
-gpgpu.debug.visible = true
+gpgpu.debug.visible = false
 gpgpu.debug.position.x = 3
 scene.add(gpgpu.debug)
 
